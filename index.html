@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReeshKeys — Game Store, Console, Streaming &amp; AI (India)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20270101-card5" />
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <span>&#128172; Order directly on <strong>WhatsApp</strong> &bull; Pay via UPI &bull; Login details &amp; keys delivered within <strong>24 hours</strong></span>
+  </div>
+
+  <!-- Minimal Single-Row Header matching reference -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="ReeshKeys Home">
+        <img src="logo.jpg" alt="ReeshKeys" class="brand-logo-header" />
+        <span class="brand-text">Reesh<span>Keys</span></span>
+      </a>
+
+      <nav class="category-inner" id="categoryNav" aria-label="Main categories">
+        <button class="cat-tab active" data-view="home" data-group="home" data-sub="all">Home</button>
+        <button class="cat-tab" data-group="all" data-sub="all">All Items</button>
+
+        <div class="nav-dropdown">
+          <button class="cat-tab dropdown-trigger" data-group="games" data-sub="all" aria-haspopup="true" aria-expanded="false">
+            Games <span class="caret" aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="dropdown-menu" role="menu">
+            <button role="menuitem" data-group="games" data-sub="all">All PC Games (102)</button>
+            <button role="menuitem" data-group="games" data-sub="steam">Steam Games &amp; Keys</button>
+            <button role="menuitem" data-group="games" data-sub="xbox">MS Store / PC</button>
+          </div>
+        </div>
+
+        <button class="cat-tab" data-group="bundles" data-sub="all">Bundles (26)</button>
+
+        <div class="nav-dropdown">
+          <button class="cat-tab dropdown-trigger" data-group="console" data-sub="all" aria-haspopup="true" aria-expanded="false">
+            Console <span class="caret" aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="dropdown-menu" role="menu">
+            <button role="menuitem" data-group="console" data-sub="all">All Console Deals</button>
+            <button role="menuitem" data-group="console" data-sub="ps5">PS5 / PlayStation Plus</button>
+            <button role="menuitem" data-group="console" data-sub="xbox">Xbox Game Pass</button>
+          </div>
+        </div>
+
+        <div class="nav-dropdown">
+          <button class="cat-tab dropdown-trigger" data-group="entertainment" data-sub="all" aria-haspopup="true" aria-expanded="false">
+            Entertainment <span class="caret" aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="dropdown-menu" role="menu">
+            <button role="menuitem" data-group="entertainment" data-sub="all">All Entertainment</button>
+            <button role="menuitem" data-group="entertainment" data-sub="streaming">Streaming (Netflix, Prime, Hotstar)</button>
+            <button role="menuitem" data-group="entertainment" data-sub="music">Music &amp; Audio</button>
+          </div>
+        </div>
+
+        <button class="cat-tab" data-group="editing" data-sub="all">Editing</button>
+
+        <div class="nav-dropdown">
+          <button class="cat-tab dropdown-trigger" data-group="software" data-sub="all" aria-haspopup="true" aria-expanded="false">
+            AI &amp; Software <span class="caret" aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="dropdown-menu" role="menu">
+            <button role="menuitem" data-group="software" data-sub="all">All AI &amp; Software</button>
+            <button role="menuitem" data-group="software" data-sub="ai">AI, Dev &amp; Cloud Tools</button>
+            <button role="menuitem" data-group="software" data-sub="vpn">VPN</button>
+            <button role="menuitem" data-group="software" data-sub="career">Career (LinkedIn)</button>
+            <button role="menuitem" data-group="software" data-sub="education">Education &amp; Fitness</button>
+          </div>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input type="search" id="searchInput" placeholder="Search 221 items..." aria-label="Search products" />
+        </div>
+        <button class="theme-toggle-btn" id="themeToggleBtn" title="Switch between Charcoal-Gold and Gamepixx Purple theme" aria-label="Switch theme">
+          &#127912; <span>Purple Theme</span>
+        </button>
+        <button class="cart-btn" id="openCartBtn" aria-label="Open cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HOME VIEW: Circular Logo Orbit + What We Provide (No products dumped on homepage) -->
+    <div id="homeView">
+      <section class="home-orbit-hero">
+        <div class="container home-orbit-grid">
+          <div class="home-orbit-copy">
+            <span class="pill-badge"><span class="pulse-dot"></span><span id="totalCountStat">221</span> Digital Items &bull; 24-Hr Email Delivery</span>
+            <h1>Your Digital <span class="gradient-text">Gaming &amp; Streaming</span> Hub.</h1>
+            <p class="home-lead">
+              ReeshKeys brings together official Xbox Game Pass, PlayStation Plus, Steam &amp; Epic keys, Netflix Premium, editing suites, and AI subscriptions — priced in INR for India.
+            </p>
+            <div class="hero-banner-actions">
+              <button class="btn btn-primary" data-jump-group="all" data-jump-sub="all">Browse All Items</button>
+              <button class="btn btn-ghost" data-jump-group="games" data-jump-sub="all">Explore Games</button>
+              <a href="terms.html" class="btn btn-ghost btn-sm">Terms &amp; 24h Delivery</a>
+            </div>
+          </div>
+
+          <!-- Dual Counter-Rotating Circular Orbit Showcase -->
+          <div class="orbit-container" aria-label="Circular brand logo showcase">
+            <div class="orbit-aurora" aria-hidden="true"></div>
+            <div class="orbit-ring outer" aria-hidden="true"></div>
+            <div class="orbit-ring inner" aria-hidden="true"></div>
+            <div class="orbit-ring core" aria-hidden="true"></div>
+
+            <button class="orbit-center" data-jump-group="all" data-jump-sub="all" title="Browse all 106 ReeshKeys items">
+              <img src="logo.jpg" alt="ReeshKeys logo" class="orbit-center-logo" id="orbitCenterLogo" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+              <span class="orbit-center-mark" style="display:none;">RK</span>
+              <span class="orbit-center-label">ReeshKeys</span>
+            </button>
+
+            <!-- Outer Ring: Gaming & Console (5 logos, clockwise) -->
+            <div class="orbit-spinner outer-spin">
+              <button class="orbit-node outer-node" style="--angle:0deg;" data-jump-group="console" data-jump-sub="xbox" title="Xbox Game Pass">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#107C10"/><path fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" d="M6.2 6.8c2.6 1.8 4.4 4.1 5.8 6.4 1.4-2.3 3.2-4.6 5.8-6.4M7.2 18.2c1.1-2.5 2.7-4.5 4.8-6.2 2.1 1.7 3.7 3.7 4.8 6.2"/></svg>
+              </button>
+              <button class="orbit-node outer-node" style="--angle:72deg;" data-jump-group="games" data-jump-sub="steam" title="Steam Keys">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#171A21" stroke="#66C0F4" stroke-width="1.3"/><circle cx="15.3" cy="8.7" r="2.7" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="15.3" cy="8.7" r="1.2" fill="#fff"/><circle cx="8.8" cy="15.2" r="2.1" fill="none" stroke="#fff" stroke-width="1.6"/><path stroke="#fff" stroke-width="2" stroke-linecap="round" d="M13.4 10.6l-2.8 2.8M2.5 12.6l5.1 2.1"/></svg>
+              </button>
+              <button class="orbit-node outer-node" style="--angle:144deg;" data-jump-group="console" data-jump-sub="ps5" title="PS5 / PlayStation Plus">
+                <svg viewBox="0 0 24 24"><path fill="#fff" d="M9.6 4.2v15.4l3.5 1.1V8.4c0-.8.3-1.3.9-1.1.7.2.9.8.9 1.6v4.6c2.5 1.1 4.4 0 4.4-3.1 0-3.2-1.2-4.6-4.6-5.7-1.6-.5-3.6-1-5.1-.5z"/><path fill="#7DB6FF" d="M13.6 18.4l-4 1.4c-1.8.6-3.7.4-4.7-.2-.8-.5-.7-1.3.2-1.8l3.5-1.3v-2.1l-4.7 1.7C2 16.8 1.5 18 2.4 19.1c1.3 1.5 4.7 1.8 7.6.9l3.6-1.3v-.3zm2.6-2.5c-1.2-.3-2.5-.3-3.7-.1v1.9l2.6-.7c1.4-.4 2.8-.4 3.6.1.6.4.4 1-.4 1.3l-2.1.8v1.9l4.2-1.5c1.9-.7 2.4-1.9 1.5-3-1-.9-3.1-1.3-5.7-.7z"/></svg>
+              </button>
+              <button class="orbit-node outer-node" style="--angle:216deg;" data-jump-group="games" data-jump-sub="epic" title="Epic Games">
+                <svg viewBox="0 0 24 24"><path fill="#fff" d="M4.5 3h15v13.2L12 21l-7.5-4.8V3zm3.2 3.2v8.2l4.3 2.5 4.3-2.5V6.2H7.7z"/></svg>
+              </button>
+              <button class="orbit-node outer-node" style="--angle:288deg;" data-jump-group="games" data-jump-sub="valorant" title="Valorant Accounts">
+                <svg viewBox="0 0 24 24"><path fill="#FF4655" d="M3 5l8.8 11.2V19L3 9.2V5zm18 0v4.2l-5.6 7H12L21 5z"/></svg>
+              </button>
+            </div>
+
+            <!-- Inner Ring: Streaming & AI (3 logos, counter-clockwise) -->
+            <div class="orbit-spinner inner-spin">
+              <button class="orbit-node inner-node" style="--angle:30deg;" data-jump-group="entertainment" data-jump-sub="streaming" title="Netflix & Streaming">
+                <svg viewBox="0 0 24 24"><path fill="#B1060F" d="M5.5 2h3.4l6.2 14.3V2h3.4v20h-3.2L8.9 7.5V22H5.5z"/><path fill="#E50914" d="M5.5 2h3.4l6.2 14.3v5.7L5.5 2z"/></svg>
+              </button>
+              <button class="orbit-node inner-node" style="--angle:150deg;" data-jump-group="entertainment" data-jump-sub="streaming" title="Prime Video">
+                <svg viewBox="0 0 24 24"><path fill="#00A8E1" d="M4.5 14.5c4.5 3.4 10.5 3.4 15 0-.8 2.3-4.1 4.1-7.5 4.1s-6.7-1.8-7.5-4.1z"/><path fill="#fff" d="M5.5 7.5h3.2c1.6 0 2.5.8 2.5 2.1 0 1.3-.9 2.1-2.5 2.1H7.2v2.1H5.5V7.5zm1.7 1.3v1.6h1.3c.7 0 1-.3 1-.8s-.3-.8-1-.8H7.2zm6.4-1.3h1.8l1.6 4.1 1.6-4.1h1.7l-2.6 6.3h-1.5l-2.6-6.3z"/></svg>
+              </button>
+              <button class="orbit-node inner-node" style="--angle:270deg;" data-jump-group="software" data-jump-sub="ai" title="ChatGPT & AI Tools">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#10A37F" stroke-width="1.8"/><path fill="none" stroke="#fff" stroke-width="1.6" d="M12 5.5v13M6.4 8.7l11.2 6.6M17.6 8.7L6.4 15.3"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- What We Provide Services Section -->
+      <section class="services-section">
+        <div class="container">
+          <div class="section-header center">
+            <div>
+              <span class="pill-badge"><span class="pulse-dot"></span>What We Provide</span>
+              <h2>Everything Digital, Under One Roof</h2>
+              <p>Select a service below to open the catalog with sidebar filters.</p>
+            </div>
+          </div>
+          <div class="services-grid">
+            <button class="service-card" data-jump-group="games" data-jump-sub="all">
+              <span class="service-ico">&#127918;</span>
+              <h3>PC Games &amp; Keys</h3>
+              <p>Steam keys, Epic Games codes, and curated Valorant AP accounts.</p>
+              <span class="service-link">Open Games &rarr;</span>
+            </button>
+            <button class="service-card" data-jump-group="console" data-jump-sub="all">
+              <span class="service-ico">&#128377;</span>
+              <h3>Console Passes</h3>
+              <p>Xbox Game Pass Ultimate, PC Pass, PS5 Plus Extra/Deluxe &amp; PSN cards.</p>
+              <span class="service-link">Open Console &rarr;</span>
+            </button>
+            <button class="service-card" data-jump-group="entertainment" data-jump-sub="all">
+              <span class="service-ico">&#127916;</span>
+              <h3>Entertainment</h3>
+              <p>Netflix Premium (multiple plans), Prime Video, Hotstar, SonyLIV &amp; Music.</p>
+              <span class="service-link">Open Entertainment &rarr;</span>
+            </button>
+            <button class="service-card" data-jump-group="software" data-jump-sub="all">
+              <span class="service-ico">&#9889;</span>
+              <h3>Editing, AI &amp; Software</h3>
+              <p>CapCut Pro, Canva Pro, ChatGPT Plus, Windows keys, Office 365 &amp; VPNs.</p>
+              <span class="service-link">Open Software &rarr;</span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <!-- How It Works (Inspired by Gamepixx #how-it-works) -->
+      <section id="how-it-works" class="how-section">
+        <div class="container">
+          <div class="section-header center">
+            <div>
+              <span class="pill-badge"><span class="pulse-dot"></span>How It Works</span>
+              <h2>Get Started in Three Simple Steps<span class="accent-dot">.</span></h2>
+              <p>Simple ordering for all 102 PC games, 26 bundles, console passes &amp; subscriptions.</p>
+            </div>
+          </div>
+          <div class="steps-grid">
+            <div class="step-card">
+              <span class="step-num">01</span>
+              <h3>Choose &amp; Pay via UPI</h3>
+              <p>Pick your games, bundles (Buy 3, Get 1 Free eligible!), console passes, or streaming plans and complete UPI checkout.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">02</span>
+              <h3>Receive Your Credentials</h3>
+              <p>Your account login details or activation key + setup guide are delivered to your email within 24 hours.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">03</span>
+              <h3>Log In, Install &amp; Play!</h3>
+              <p>Follow the simple setup instructions, install your game or activate your pass, and enjoy playing for less.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- STORE VIEW: 2-Column Sidebar Filters + 3-Column Product Grid (Hidden on Home) -->
+    <section class="store-shell" id="storeView" hidden>
+      <div class="container store-layout">
+
+        <!-- Left Sidebar Filters matching mockup -->
+        <aside class="filter-sidebar" aria-label="Product filters">
+          <div class="filter-group">
+            <h3>Categories</h3>
+            <div class="check-list" id="sidebarCategories">
+              <label class="check-item"><input type="checkbox" value="games" /> Games (102)</label>
+              <label class="check-item"><input type="checkbox" value="bundles" /> Bundles &amp; Offers (26)</label>
+              <label class="check-item"><input type="checkbox" value="console" /> Console (PS5 / Xbox)</label>
+              <label class="check-item"><input type="checkbox" value="entertainment" /> Entertainment</label>
+              <label class="check-item"><input type="checkbox" value="editing" /> Editing &amp; Design</label>
+              <label class="check-item"><input type="checkbox" value="software" /> AI &amp; Software</label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h3>Platforms</h3>
+            <div class="check-list" id="sidebarPlatforms">
+              <label class="check-item"><input type="checkbox" value="bundles" /> Bundles &amp; Combos (26)</label>
+              <label class="check-item"><input type="checkbox" value="steam" /> Steam</label>
+              <label class="check-item"><input type="checkbox" value="epic" /> Epic Games</label>
+              <label class="check-item"><input type="checkbox" value="valorant" /> Valorant</label>
+              <label class="check-item"><input type="checkbox" value="ps5" /> PlayStation 5</label>
+              <label class="check-item"><input type="checkbox" value="xbox" /> Xbox Series / PC</label>
+              <label class="check-item"><input type="checkbox" value="streaming" /> Streaming Apps</label>
+              <label class="check-item"><input type="checkbox" value="music" /> Music &amp; Audio</label>
+              <label class="check-item"><input type="checkbox" value="ai" /> AI &amp; Dev Tools</label>
+              <label class="check-item"><input type="checkbox" value="vpn" /> VPN</label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h3>Price (INR)</h3>
+            <div class="price-range-row">
+              <div class="price-input">
+                <span>&#8377;</span>
+                <input type="number" id="minPriceInput" placeholder="Min" min="0" />
+              </div>
+              <span style="color:var(--text-dim);">-</span>
+              <div class="price-input">
+                <span>&#8377;</span>
+                <input type="number" id="maxPriceInput" placeholder="Max" min="0" />
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-full" id="applyFiltersBtn">Apply Filters</button>
+          <button class="sidebar-clear-link" id="sidebarResetBtn" type="button">Reset all filters</button>
+
+          <div class="sidebar-socials">
+            <a href="#contact" title="Support Email">&#9993;</a>
+            <a href="#contact" title="Discord Ticket Desk">&#128172;</a>
+            <a href="terms.html" title="Terms & Policies">&#128196;</a>
+            <a href="#feedback" title="Customer Reviews">&#9733;</a>
+          </div>
+        </aside>
+
+        <!-- Right Main Column -->
+        <div class="store-main">
+          <!-- 4-Slide Featured Spotlight Carousel (Gamepixx-inspired) -->
+          <div class="featured-carousel" id="featuredCarousel" aria-label="Featured offers carousel">
+            <div class="fc-stage" id="fcStage">
+              <div class="fc-bg-blur" id="fcBgBlur" aria-hidden="true"></div>
+              <div class="fc-overlay"></div>
+              <div class="fc-layout">
+                <div class="fc-content">
+                  <span class="fc-eyebrow" id="fcEyebrow">STORE OFFER</span>
+                  <h1 class="fc-title" id="fcTitle">Buy 3, Get 1 Free</h1>
+                  <p class="fc-meta" id="fcMeta">Pick any 4 eligible games or bundles &bull; lowest priced item is free</p>
+                  <div class="fc-price-row" id="fcPriceRow" hidden>
+                    <span class="fc-mrp" id="fcMrp"></span>
+                    <span class="fc-price" id="fcPrice"></span>
+                  </div>
+                  <p class="fc-sub" id="fcSub">221 verified digital items &bull; email delivery within 24 hours.</p>
+                  <div class="fc-actions">
+                    <button class="btn btn-primary" id="fcPrimaryBtn">View 26 Bundles</button>
+                    <button class="btn btn-ghost" id="fcSecondaryBtn">Browse All Games</button>
+                  </div>
+                </div>
+                <div class="fc-poster-frame" id="fcPosterFrame" hidden>
+                  <img id="fcPosterImg" src="" alt="" />
+                </div>
+              </div>
+              <div class="fc-bottom-bar">
+                <div class="fc-progress-wrap">
+                  <span class="fc-counter" id="fcCounter">01 / 04</span>
+                  <div class="fc-progress"><span id="fcProgressBar"></span></div>
+                </div>
+                <div class="fc-arrows">
+                  <button class="fc-arrow" id="fcPrevBtn" aria-label="Previous slide">&lt;</button>
+                  <button class="fc-arrow" id="fcNextBtn" aria-label="Next slide">&gt;</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="fc-tabs" id="fcTabs" role="tablist">
+              <button class="fc-tab active" data-slide="0" role="tab" aria-selected="true">
+                <span class="fc-tab-thumb" style="background:linear-gradient(135deg,#6b21a8,#f59e0b);">3+1</span>
+                <span><strong>Buy 3, Get 1 Free</strong><small>Store offer</small></span>
+              </button>
+              <button class="fc-tab" data-slide="1" role="tab" aria-selected="false">
+                <span class="fc-tab-thumb" style="background:linear-gradient(135deg,#7f1d1d,#18181b);">PBZ</span>
+                <span><strong>Phantom Blade Zero</strong><small>Deluxe Edition</small></span>
+              </button>
+              <button class="fc-tab" data-slide="2" role="tab" aria-selected="false">
+                <span class="fc-tab-thumb" style="background:linear-gradient(135deg,#1e3a2f,#ca8a04);">MW4</span>
+                <span><strong>Call of Duty: MW4</strong><small>Campaign Only</small></span>
+              </button>
+              <button class="fc-tab" data-slide="3" role="tab" aria-selected="false">
+                <span class="fc-tab-thumb" style="background:linear-gradient(135deg,#be123c,#1d4ed8);">C26</span>
+                <span><strong>Cricket 26</strong><small>Special offer of the day</small></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Catalog Toolbar + 3-Column Product Grid -->
+          <div id="catalog" class="catalog-section">
+            <div class="catalog-toolbar">
+              <div>
+                <h2 id="catalogTitle">All Items</h2>
+                <p id="catalogSubtitle">Loading catalog...</p>
+              </div>
+              <div class="filter-controls">
+                <select id="availabilityFilter" aria-label="Filter by availability">
+                  <option value="all">All Availability</option>
+                  <option value="instock">In Stock Only</option>
+                  <option value="instant">Instant Badge</option>
+                  <option value="trending">Trending</option>
+                </select>
+                <select id="sortSelect" aria-label="Sort products">
+                  <option value="featured">Sort: Featured</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="discount">Biggest Discount</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="offer-strip">
+              <strong>&#127873; BUY 3, GET 1 FREE:</strong> Choose any 4 eligible Gamepixx games or bundles and get the lowest-priced item free!
+              <button class="btn btn-primary btn-sm" data-jump-group="bundles" data-jump-sub="all">View 26 Bundles</button>
+            </div>
+
+            <div class="sub-pills" id="subPills" hidden></div>
+            <div class="product-grid" id="productGrid"></div>
+
+            <div class="empty-state" id="emptyState" hidden>
+              <h3>No matching items found</h3>
+              <p>Try clearing your filters or adjusting the price range.</p>
+              <button class="btn btn-primary btn-sm" id="resetFiltersBtn">Reset Filters</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Feedback Section (Ready for real post-launch reviews) -->
+    <section id="feedback" class="feedback-section">
+      <div class="container">
+        <div class="section-header center">
+          <div>
+            <span class="pill-badge"><span class="pulse-dot"></span>Customer Feedback</span>
+            <h2>Verified Buyer Reviews</h2>
+            <p>Demo reviews removed — real verified customer feedback will appear here after launch.</p>
+          </div>
+        </div>
+        <div style="text-align:center; padding: 28px 20px; border: 1px dashed var(--border-strong); border-radius: var(--radius-md); background: rgba(255,255,255,0.02); color: var(--text-muted); font-size:0.9rem;">
+          Share your experience using the <strong>Quick Contact / Feedback</strong> form below once your order is delivered.
+        </div>
+      </div>
+    </section>
+
+    <!-- Support & Contact Hub -->
+    <section id="contact" class="contact-section">
+      <div class="container contact-grid">
+        <div class="contact-info-card">
+          <span class="pill-badge"><span class="pulse-dot"></span>Support &amp; Helpdesk</span>
+          <h2>Need Help With an Order?</h2>
+          <p class="contact-lead">Our team handles delivery updates, Household Codes, and replacement warranty requests daily.</p>
+          <div class="support-items">
+            <div class="support-row"><span>&#9993;</span><div><strong>Email Support</strong><span>support@reeshkeys.shop &bull; Replies within 24 hrs</span></div></div>
+            <div class="support-row"><span>&#128172;</span><div><strong>WhatsApp Order &amp; Support</strong><span><a href="https://wa.me/919048445509" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:600;">+91 90484 45509</a> &bull; Direct UPI ordering</span></div></div>
+            <div class="support-row"><span>&#128337;</span><div><strong>Support Hours</strong><span>10:00 AM – 11:00 PM IST &bull; 7 days a week</span></div></div>
+          </div>
+          <a href="terms.html" class="btn btn-ghost btn-sm" style="margin-top:16px;">Read Terms, Delivery &amp; Refund Policy &rarr;</a>
+        </div>
+
+        <form class="contact-form-card" id="contactForm">
+          <h3>Quick Contact / Feedback</h3>
+          <p>Preview form — ready to connect to email or Discord webhook on launch.</p>
+          <div class="form-row-2">
+            <label><span>Your Name</span><input type="text" placeholder="e.g. Rahul" required /></label>
+            <label><span>Order ID (Optional)</span><input type="text" placeholder="#1042" /></label>
+          </div>
+          <label><span>Email Address</span><input type="email" placeholder="you@example.com" required /></label>
+          <label><span>Message / Feedback</span><textarea rows="3" placeholder="Ask about a key, plan, or share your feedback..." required></textarea></label>
+          <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#top" class="brand footer-brand">
+          <img src="logo.jpg" alt="ReeshKeys" class="brand-logo-header" />
+          <span class="brand-text">Reesh<span>Keys</span></span>
+        </a>
+        <p class="footer-desc">India's digital store for Games, Console passes, Entertainment, Editing &amp; AI tools.</p>
+        <p class="footer-domain">Suggested domain: <span>reeshkeys.shop</span></p>
+      </div>
+      <div>
+        <h4>Gaming &amp; Console</h4>
+        <ul>
+          <li><a href="#catalog" data-jump-group="games" data-jump-sub="steam">Steam Keys</a></li>
+          <li><a href="#catalog" data-jump-group="games" data-jump-sub="epic">Epic Games</a></li>
+          <li><a href="#catalog" data-jump-group="console" data-jump-sub="ps5">PS5 / PS Plus</a></li>
+          <li><a href="#catalog" data-jump-group="console" data-jump-sub="xbox">Xbox Game Pass</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Subscriptions</h4>
+        <ul>
+          <li><a href="#catalog" data-jump-group="entertainment" data-jump-sub="all">Entertainment</a></li>
+          <li><a href="#catalog" data-jump-group="editing" data-jump-sub="all">Editing &amp; Design</a></li>
+          <li><a href="#catalog" data-jump-group="software" data-jump-sub="ai">AI &amp; Software</a></li>
+          <li><a href="#catalog" data-jump-group="software" data-jump-sub="vpn">VPN &amp; Education</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support &amp; Policies</h4>
+        <ul>
+          <li><a href="terms.html#delivery">Delivery Policy (24 hrs)</a></li>
+          <li><a href="terms.html#terms">Terms &amp; Conditions</a></li>
+          <li><a href="terms.html#refund">Refund &amp; Replacement</a></li>
+          <li><a href="terms.html#privacy">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; 2026 ReeshKeys. Order directly on WhatsApp &bull; Zero hidden fees.</span>
+      <div class="pay-badges"><span>WhatsApp</span><span>UPI</span><span>GPay</span><span>PhonePe</span></div>
+    </div>
+  </footer>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-backdrop" id="productModal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModalBtn" aria-label="Close modal">&times;</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="cartDrawer" hidden>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Shopping cart">
+      <div class="drawer-header">
+        <h3>Your Cart</h3>
+        <button class="modal-close static" id="closeCartBtn" aria-label="Close cart">&times;</button>
+      </div>
+      <div class="drawer-items" id="cartItems"></div>
+      <div class="drawer-footer">
+        <div class="cart-summary-row"><span>Subtotal</span><strong id="cartSubtotal">&#8377;0</strong></div>
+        <p class="drawer-note">Clicking below opens WhatsApp with your itemized order. Pay via UPI; details delivered within 24 hours. <a href="terms.html" style="color:var(--primary); text-decoration:underline;">Terms &amp; Refund Policy</a>.</p>
+        <button class="btn btn-whatsapp btn-full" id="checkoutBtn">Order on WhatsApp &rarr;</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="gamepixx-catalog.js?v=20270101"></script>
+  <script src="products.js?v=20270101"></script>
+  <script src="app.js?v=20270101-card5"></script>
+</body>
+</html>

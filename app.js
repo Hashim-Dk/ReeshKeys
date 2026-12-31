@@ -887,7 +887,7 @@ els.checkoutBtn.addEventListener("click", () => {
 
 const contactForm = document.getElementById("contactForm");
 if (contactForm) {
-  contactForm.addEventListener("submit", (e) => {
+  contactForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     const inputs = contactForm.querySelectorAll("input, textarea");
     const entry = {
@@ -904,8 +904,21 @@ if (contactForm) {
       existing.unshift(entry);
       localStorage.setItem("reeshkeys_enquiries", JSON.stringify(existing));
     } catch {}
+    // Also persist to live Supabase enquiries table
+    const sb = window.initReeshKeysSupabase && window.initReeshKeysSupabase();
+    if (sb) {
+      try {
+        await sb.from("enquiries").insert({
+          name: entry.name,
+          email: entry.email,
+          order_id: entry.orderId || null,
+          message: entry.message,
+          status: "open"
+        });
+      } catch {}
+    }
     contactForm.reset();
-    showToast("Message saved — view it inside Admin Enquiries!");
+    showToast("Message sent! Our team will reply within 24 hours.");
   });
 }
 
@@ -1080,7 +1093,44 @@ document.addEventListener("mouseout", (e) => {
   }
 });
 
+// Sync live product pricing/stock/posters from Supabase if configured
+async function syncLiveProductsFromSupabase() {
+  const sb = window.initReeshKeysSupabase && window.initReeshKeysSupabase();
+  if (!sb) return;
+  try {
+    const { data, error } = await sb.from("products").select("*");
+    if (error || !Array.isArray(data) || data.length === 0) return;
+    const mapped = data.map((row) => ({
+      id: row.id,
+      title: row.title,
+      group: row.group_name,
+      sub: row.sub,
+      platformLabel: row.platform_label || row.sub,
+      artTag: (row.platform_label || row.sub || "ITEM").toUpperCase(),
+      artName: row.title.length > 18 ? row.title.slice(0, 17) + "…" : row.title,
+      region: row.region || "Global",
+      delivery: row.delivery || "Email Delivery (Within 24 Hours)",
+      type: row.type || "Digital Key",
+      price: row.price,
+      mrp: row.mrp,
+      badge: row.badge,
+      note: row.note,
+      image: row.image || undefined,
+      outOfStock: Boolean(row.out_of_stock),
+      b3g1: Boolean(row.b3g1),
+      redeem: row.redeem || "Delivered to your email within 24 hours of payment confirmation.",
+      details: row.details || undefined,
+      plans: row.plans || undefined
+    }));
+    PRODUCTS.length = 0;
+    PRODUCTS.push(...mapped);
+    renderProducts();
+    renderCart();
+  } catch {}
+}
+
 // Init: start on clean Home view (circular logo orbit + services)
 renderProducts();
 renderCart();
 showHomeView();
+syncLiveProductsFromSupabase();

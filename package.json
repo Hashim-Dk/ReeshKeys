@@ -1,0 +1,13 @@
+{
+  "name": "reeshkeys-storefront",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ReeshKeys static storefront server for Railway",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

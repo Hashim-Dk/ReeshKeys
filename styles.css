@@ -1574,9 +1574,71 @@ button, input, select, textarea { font-family: inherit; }
   .category-inner { order: 3; width: 100%; overflow-x: auto; padding-top: 4px; border-top: 1px solid var(--border); }
 }
 
+/* Mobile Filter Drawer Controls (hidden on desktop) */
+.mobile-filter-btn,
+.filter-mobile-head,
+.filter-backdrop {
+  display: none;
+}
+
 @media (max-width: 1080px) {
   .store-layout { grid-template-columns: 1fr; }
-  .filter-sidebar { position: static; }
+
+  .mobile-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 13px;
+    border-radius: 10px;
+    border: 1px solid var(--primary);
+    background: rgba(245, 166, 56, 0.14);
+    color: var(--primary);
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .filter-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 84;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px);
+    display: block;
+  }
+  .filter-backdrop[hidden] { display: none; }
+
+  .filter-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(300px, 86vw);
+    max-height: 100vh;
+    overflow-y: auto;
+    z-index: 85;
+    border-radius: 0 20px 20px 0;
+    transform: translateX(-105%);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    padding-top: 16px;
+  }
+
+  .filter-sidebar.drawer-open {
+    transform: translateX(0);
+  }
+
+  .filter-mobile-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 1.05rem;
+  }
+
   .product-grid { grid-template-columns: repeat(2, 1fr); }
   .hero-banner-art { display: none; }
 }

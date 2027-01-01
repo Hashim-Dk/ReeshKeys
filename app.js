@@ -847,6 +847,24 @@ function clearAllFilters() {
   setFilter("all", "all");
 }
 
+const openFilterDrawerBtn = document.getElementById("openFilterDrawerBtn");
+const closeFilterDrawerBtn = document.getElementById("closeFilterDrawerBtn");
+const filterSidebar = document.getElementById("filterSidebar");
+const filterBackdrop = document.getElementById("filterBackdrop");
+
+function openFilterDrawer() {
+  if (filterSidebar) filterSidebar.classList.add("drawer-open");
+  if (filterBackdrop) filterBackdrop.hidden = false;
+}
+function closeFilterDrawer() {
+  if (filterSidebar) filterSidebar.classList.remove("drawer-open");
+  if (filterBackdrop) filterBackdrop.hidden = true;
+}
+
+if (openFilterDrawerBtn) openFilterDrawerBtn.addEventListener("click", openFilterDrawer);
+if (closeFilterDrawerBtn) closeFilterDrawerBtn.addEventListener("click", closeFilterDrawer);
+if (filterBackdrop) filterBackdrop.addEventListener("click", closeFilterDrawer);
+
 if (applyFiltersBtn) {
   applyFiltersBtn.addEventListener("click", () => {
     state.groupsSelected = sidebarCategories
@@ -862,13 +880,17 @@ if (applyFiltersBtn) {
     state.group = state.groupsSelected.length === 1 ? state.groupsSelected[0] : "all";
     state.sub = "all";
     renderProducts();
+    closeFilterDrawer();
     document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
     showToast("Filters applied");
   });
 }
 
 if (sidebarResetBtn) {
-  sidebarResetBtn.addEventListener("click", clearAllFilters);
+  sidebarResetBtn.addEventListener("click", () => {
+    clearAllFilters();
+    closeFilterDrawer();
+  });
 }
 
 els.resetFiltersBtn.addEventListener("click", clearAllFilters);

@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20270101-card5" />
+  <link rel="stylesheet" href="styles.css?v=20270101-mobf" />
 </head>
 <body>
   <!-- Announcement Bar -->
@@ -240,8 +240,13 @@
     <section class="store-shell" id="storeView" hidden>
       <div class="container store-layout">
 
-        <!-- Left Sidebar Filters matching mockup -->
-        <aside class="filter-sidebar" aria-label="Product filters">
+        <!-- Left Sidebar Filters (Compact slide-over drawer on mobile) -->
+        <div class="filter-backdrop" id="filterBackdrop" hidden></div>
+        <aside class="filter-sidebar" id="filterSidebar" aria-label="Product filters">
+          <div class="filter-mobile-head">
+            <strong>Filters</strong>
+            <button type="button" class="modal-close static" id="closeFilterDrawerBtn" aria-label="Close filters">&times;</button>
+          </div>
           <div class="filter-group">
             <h3>Categories</h3>
             <div class="check-list" id="sidebarCategories">
@@ -362,6 +367,12 @@
                 <p id="catalogSubtitle">Loading catalog...</p>
               </div>
               <div class="filter-controls">
+                <button type="button" class="mobile-filter-btn" id="openFilterDrawerBtn" aria-label="Open filters">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M4 6h16M7 12h10M10 18h4"></path>
+                  </svg>
+                  <span>Filters</span>
+                </button>
                 <select id="availabilityFilter" aria-label="Filter by availability">
                   <option value="all">All Availability</option>
                   <option value="instock">In Stock Only</option>
@@ -516,6 +527,6 @@
   <script src="supabase-config.js"></script>
   <script src="gamepixx-catalog.js?v=20270101"></script>
   <script src="products.js?v=20270101"></script>
-  <script src="app.js?v=20270101-sb"></script>
+  <script src="app.js?v=20270101-mobf"></script>
 </body>
 </html>

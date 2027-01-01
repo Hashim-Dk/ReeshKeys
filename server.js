@@ -99,5 +99,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, "0.0.0.0", () => {
-  console.log(`ReeshKeys storefront listening on port ${PORT}`);
+  console.log(`CheapKeys storefront listening on port ${PORT}`);
 });

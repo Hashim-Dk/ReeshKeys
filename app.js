@@ -19,7 +19,7 @@ function safeMediaUrl(url) {
 const WHATSAPP_NUMBER = "919048445509";
 
 function buildOrderRef() {
-  return "#RK-" + String(Date.now()).slice(-5);
+  return "#CK-" + String(Date.now()).slice(-5);
 }
 
 function buildWhatsAppMessage(orderEntries) {
@@ -55,7 +55,7 @@ function buildWhatsAppMessage(orderEntries) {
 
   return [
     "━━━━━━━━━━━━━━━━━━━━",
-    "🎮 *REESKEYS — NEW ORDER*",
+    "🎮 *CHEAPKEYS — NEW ORDER*",
     `🧾 Ref: *${buildOrderRef()}*`,
     "━━━━━━━━━━━━━━━━━━━━",
     "",

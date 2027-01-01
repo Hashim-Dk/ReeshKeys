@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ReeshKeys Admin Dashboard</title>
+  <title>CheapKeys Admin Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
@@ -433,9 +433,9 @@
   <div id="adminAuthGate" style="position:fixed;inset:0;z-index:999;background:linear-gradient(135deg,#0f172a,#10a37f);display:grid;place-items:center;padding:20px;">
     <form id="adminLoginForm" style="width:min(380px,100%);background:#fff;color:#1f2937;padding:28px;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,0.35);">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
-        <img src="logo.jpg" alt="ReeshKeys" style="width:36px;height:36px;border-radius:9px;object-fit:cover;" />
+        <img src="logo.jpg" alt="CheapKeys" style="width:36px;height:36px;border-radius:9px;object-fit:cover;" />
         <div>
-          <strong style="font-family:'Space Grotesk',sans-serif;font-size:1.15rem;display:block;">ReeshKeys Admin</strong>
+          <strong style="font-family:'Space Grotesk',sans-serif;font-size:1.15rem;display:block;">CheapKeys Admin</strong>
           <span style="font-size:0.75rem;color:#6b7280;">Authorized Access Only</span>
         </div>
       </div>
@@ -454,8 +454,8 @@
     <!-- Left Emerald Gradient Sidebar -->
     <aside class="sidebar">
       <a href="index.html" class="sb-brand">
-        <img src="logo.jpg" alt="ReeshKeys" />
-        <strong>ReeshKeys</strong>
+        <img src="logo.jpg" alt="CheapKeys" />
+        <strong>CheapKeys</strong>
       </a>
 
       <div class="sb-heading">Menu</div>
@@ -484,7 +484,7 @@
         <div class="topbar-title">
           <div class="title-ico">&#128200;</div>
           <div>
-            <h1>ReeshKeys Analytics Dashboard</h1>
+            <h1>CheapKeys Analytics Dashboard</h1>
             <p>Local preview dashboard synced with your storefront via browser storage.</p>
           </div>
         </div>
@@ -1025,10 +1025,10 @@
       const blob = new Blob([JSON.stringify(getEffectiveProducts(), null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "reeshkeys-catalog.json";
+      a.download = "cheapkeys-catalog.json";
       a.click();
       URL.revokeObjectURL(a.href);
-      showToast("Downloaded reeshkeys-catalog.json");
+      showToast("Downloaded cheapkeys-catalog.json");
     }
     document.getElementById("exportJsonBtn").addEventListener("click", exportJson);
     document.getElementById("sbExportBtn").addEventListener("click", exportJson);

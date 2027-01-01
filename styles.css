@@ -25,10 +25,12 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
+  overflow-x: clip;
   font-family: "Inter", system-ui, -apple-system, sans-serif;
   background:
     radial-gradient(ellipse 60% 45% at 88% 82%, rgba(217, 119, 6, 0.13), transparent 55%),
@@ -1604,10 +1606,37 @@ button, input, select, textarea { font-family: inherit; }
 }
 
 @media (max-width: 720px) {
-  .header-inner { flex-wrap: wrap; }
-  .category-inner { order: 3; width: 100%; overflow-x: auto; }
-  .search-wrap { flex: 1; min-width: 150px; }
+  .container { width: 100%; padding-inline: 14px; }
+  .header-inner { flex-wrap: wrap; gap: 10px; }
+  .header-actions { width: 100%; margin-left: 0; justify-content: space-between; }
+  .search-wrap { flex: 1; min-width: 0; width: auto; }
+  .category-inner { order: 3; width: 100%; overflow-x: auto; justify-content: flex-start; }
+  .home-orbit-hero { padding: 28px 0 22px; }
+  .home-orbit-copy h1 { font-size: 1.85rem; }
+  .home-lead { font-size: 0.92rem; }
   .product-grid, .brand-3d-stage, .form-row-2, .footer-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 440px) {
+  .orbit-container { width: 272px; }
+  .orbit-center { width: 92px; height: 92px; }
+  .orbit-center-logo { width: 54px; height: 54px; }
+  .orbit-ring.inner { inset: 66px; }
+  .orbit-ring.core { inset: 98px; }
+  .orbit-node.outer-node {
+    width: 42px;
+    height: 42px;
+    margin: -21px 0 0 -21px;
+    transform: rotate(var(--angle)) translate(114px) rotate(calc(-1 * var(--angle)));
+  }
+  .orbit-node.inner-node {
+    width: 36px;
+    height: 36px;
+    margin: -18px 0 0 -18px;
+    transform: rotate(var(--angle)) translate(74px) rotate(calc(-1 * var(--angle)));
+  }
+  .orbit-node.outer-node svg { width: 20px; height: 20px; }
+  .orbit-node.inner-node svg { width: 17px; height: 17px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

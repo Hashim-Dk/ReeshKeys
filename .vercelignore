@@ -1,0 +1,11 @@
+.git
+server.js
+package.json
+package-lock.json
+README.md
+shopify_products.csv
+supabase_schema.sql
+*.md
+*.csv
+*.sql
+*.log

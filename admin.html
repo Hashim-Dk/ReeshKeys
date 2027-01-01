@@ -715,6 +715,20 @@
       ["software", "AI & Software"]
     ];
 
+    function escapeHtml(val) {
+      return String(val == null ? "" : val)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+    function safeMediaUrl(url) {
+      if (!url) return "";
+      const s = String(url).trim();
+      return /^https?:\/\//i.test(s) || /^posters\/[a-z0-9._-]+$/i.test(s) ? s : "";
+    }
+
     function loadOverrides() {
       try {
         return JSON.parse(localStorage.getItem(OVERRIDES_KEY) || '{"edits":{},"added":[],"deleted":[]}');
@@ -819,14 +833,14 @@
               <tr>
                 <td>
                   <div style="display:flex;align-items:center;gap:10px;">
-                    ${p.image ? `<img src="${p.image}" alt="" style="width:38px;height:46px;object-fit:cover;border-radius:6px;border:1px solid var(--border);flex-shrink:0;" onerror="this.style.display='none'" />` : `<span style="width:38px;height:46px;border-radius:6px;background:#f3f4f6;display:grid;place-items:center;font-size:0.65rem;color:var(--muted);flex-shrink:0;">NO IMG</span>`}
+                    ${safeMediaUrl(p.image) ? `<img src="${escapeHtml(safeMediaUrl(p.image))}" alt="" style="width:38px;height:46px;object-fit:cover;border-radius:6px;border:1px solid var(--border);flex-shrink:0;" onerror="this.style.display='none'" />` : `<span style="width:38px;height:46px;border-radius:6px;background:#f3f4f6;display:grid;place-items:center;font-size:0.65rem;color:var(--muted);flex-shrink:0;">NO IMG</span>`}
                     <div>
-                      <strong>${p.title}</strong><br/>
-                      <span style="font-size:0.74rem;color:var(--muted);">${p.platformLabel || p.sub}</span>
+                      <strong>${escapeHtml(p.title)}</strong><br/>
+                      <span style="font-size:0.74rem;color:var(--muted);">${escapeHtml(p.platformLabel || p.sub)}</span>
                     </div>
                   </div>
                 </td>
-                <td><input type="url" placeholder="Paste 4K image URL..." value="${p.image || ""}" data-img-id="${p.id}" style="width:185px;padding:6px 8px;border-radius:6px;border:1px solid var(--border);font-size:0.76rem;" /></td>
+                <td><input type="url" placeholder="Paste 4K image URL..." value="${escapeHtml(p.image || "")}" data-img-id="${escapeHtml(p.id)}" style="width:185px;padding:6px 8px;border-radius:6px;border:1px solid var(--border);font-size:0.76rem;" /></td>
                 <td><input class="inline-price" type="number" min="1" value="${p.price}" data-price-id="${p.id}" /></td>
                 <td style="color:var(--muted);">${p.mrp ? "₹" + Number(p.mrp).toLocaleString("en-IN") : "—"}</td>
                 <td><button class="stock-toggle ${p.outOfStock ? "out" : "in"}" data-stock-id="${p.id}">${p.outOfStock ? "Sold Out" : "In Stock"}</button></td>
@@ -871,12 +885,12 @@
           (e) => `
           <div class="enq-card">
             <div>
-              <strong>${e.name}</strong> <span style="font-size:0.75rem;color:var(--muted);">${e.email}${e.orderId ? " • Order " + e.orderId : ""} • ${e.createdAt}</span>
-              <p>${e.message}</p>
+              <strong>${escapeHtml(e.name)}</strong> <span style="font-size:0.75rem;color:var(--muted);">${escapeHtml(e.email)}${e.orderId ? " • Order " + escapeHtml(e.orderId) : ""} • ${escapeHtml(e.createdAt)}</span>
+              <p>${escapeHtml(e.message)}</p>
             </div>
             <div style="display:flex;gap:8px;flex-shrink:0;">
-              <button class="stock-toggle ${e.status === "resolved" ? "in" : "out"}" data-enq-toggle="${e.id}">${e.status === "resolved" ? "Resolved" : "Mark Resolved"}</button>
-              <button class="btn btn-danger" style="padding:4px 10px;font-size:0.74rem;" data-enq-del="${e.id}">Delete</button>
+              <button class="stock-toggle ${e.status === "resolved" ? "in" : "out"}" data-enq-toggle="${escapeHtml(e.id)}">${e.status === "resolved" ? "Resolved" : "Mark Resolved"}</button>
+              <button class="btn btn-danger" style="padding:4px 10px;font-size:0.74rem;" data-enq-del="${escapeHtml(e.id)}">Delete</button>
             </div>
           </div>
         `

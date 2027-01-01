@@ -1,3 +1,20 @@
+// Security helpers: escape untrusted strings before innerHTML & validate image URLs
+function escapeHtml(val) {
+  return String(val == null ? "" : val)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function safeMediaUrl(url) {
+  if (!url) return "";
+  const s = String(url).trim();
+  if (/^https?:\/\//i.test(s) || /^posters\/[a-z0-9._-]+$/i.test(s)) return s;
+  return "";
+}
+
 // Replace with your real WhatsApp number (country code + number, no + or spaces)
 const WHATSAPP_NUMBER = "919048445509";
 
@@ -292,15 +309,18 @@ function getBrandLogoUrl(title) {
 function renderArtworkInner(p, delayIndex = 0) {
   const b = getBrandStyle(p);
   if (p.image) {
-    return {
-      extraClass: p.group === "bundles" ? "has-poster is-bundle" : "has-poster",
-      styleAttr: `style="background:${b.bg};"`,
-      inner: `
-        <img class="poster-bg-blur" src="${p.image}" alt="" aria-hidden="true" loading="lazy" decoding="async" />
-        <img class="poster-img" src="${p.image}" alt="${p.title} poster" loading="lazy" decoding="async" onerror="this.closest('.card-art').classList.remove('has-poster','is-bundle'); this.previousElementSibling.remove(); this.nextElementSibling.remove(); this.remove();" />
-        <span class="poster-scrim"></span>
-      `
-    };
+    const cleanImg = safeMediaUrl(p.image);
+    if (cleanImg) {
+      return {
+        extraClass: p.group === "bundles" ? "has-poster is-bundle" : "has-poster",
+        styleAttr: `style="background:${b.bg};"`,
+        inner: `
+          <img class="poster-bg-blur" src="${escapeHtml(cleanImg)}" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+          <img class="poster-img" src="${escapeHtml(cleanImg)}" alt="${escapeHtml(p.title)} poster" loading="lazy" decoding="async" onerror="this.closest('.card-art').classList.remove('has-poster','is-bundle'); this.previousElementSibling.remove(); this.nextElementSibling.remove(); this.remove();" />
+          <span class="poster-scrim"></span>
+        `
+      };
+    }
   }
   const inlineSvg = getInlineLogoSvg(p.title);
   const logoUrl = inlineSvg ? null : getBrandLogoUrl(p.title);

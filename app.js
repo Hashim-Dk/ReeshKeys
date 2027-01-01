@@ -500,6 +500,7 @@ function setFilter(group, sub = "all", closeDropdowns = true) {
     });
   }
   renderProducts();
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function saveCart() {
@@ -711,7 +712,6 @@ els.categoryNav.addEventListener("click", (e) => {
   const menuItem = e.target.closest(".dropdown-menu button");
   if (menuItem) {
     setFilter(menuItem.dataset.group, menuItem.dataset.sub);
-    document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
     return;
   }
 
@@ -748,6 +748,7 @@ document.addEventListener("click", (e) => {
   if (subPill) {
     state.sub = subPill.dataset.subPill;
     renderProducts();
+    window.scrollTo({ top: 0, behavior: "smooth" });
     return;
   }
 
@@ -809,16 +810,19 @@ els.searchInput.addEventListener("input", (e) => {
   state.search = e.target.value;
   if (state.search.trim().length > 0) showStoreView();
   renderProducts();
+  window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
 els.availabilityFilter.addEventListener("change", (e) => {
   state.availability = e.target.value;
   renderProducts();
+  window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
 els.sortSelect.addEventListener("change", (e) => {
   state.sort = e.target.value;
   renderProducts();
+  window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
 const applyFiltersBtn = document.getElementById("applyFiltersBtn");
